@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: condescending-hoover-336d66f055-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-2272fd-coll-d4f8233c05cf45c3adc96c443dca24ae/ # e.g. /infallible-naveen-... condescending-hoover-336d66f055/
+  scaleTargetRef:
+    name: condescending-hoover-336d66f055-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: condescending-hoover-336d66f055-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
